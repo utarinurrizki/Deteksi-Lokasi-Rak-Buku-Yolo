@@ -43,6 +43,8 @@ Sebelum training, pastikan dataset sudah siap:
 
 ### Training standar (awal)
 - `python scripts/train_yolo.py`
+-  python scripts/train_yolo.py --model dataset/yolov8n.pt
+-  python -m ultralytics yolo detect train resume model=runs/train/rak_detector/weights/last.pt
 
 ### Training dengan parameter kustom
 - `python scripts/train_yolo.py --data dataset/data.yaml --model yolov8n.pt --epochs 100 --imgsz 640 --batch 16 --device 0 --name eksperimen_1`

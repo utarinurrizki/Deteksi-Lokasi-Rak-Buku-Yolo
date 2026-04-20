@@ -27,7 +27,12 @@ def detect_target():
     if not raw_book_id.isdigit():
         return jsonify({"error": "book_id harus berupa angka"}), 400
 
-    result = _build_detection_service().detect_by_book_id(int(raw_book_id))
+    raw_camera_id = request.args.get("camera_id", "").strip()
+    if raw_camera_id and not raw_camera_id.isdigit():
+        return jsonify({"error": "camera_id harus berupa angka"}), 400
+
+    camera_id = int(raw_camera_id) if raw_camera_id else None
+    result = _build_detection_service().detect_by_book_id(int(raw_book_id), camera_id)
     return jsonify(result)
 
 
@@ -37,8 +42,13 @@ def live_page():
     if not raw_book_id.isdigit():
         return render_template("book_detail.html", error="book_id harus berupa angka", book=None), 400
 
+    raw_camera_id = request.args.get("camera_id", "").strip()
+    if raw_camera_id and not raw_camera_id.isdigit():
+        return render_template("book_detail.html", error="camera_id harus berupa angka", book=None), 400
+
+    camera_id = int(raw_camera_id) if raw_camera_id else None
     detection_service = _build_detection_service()
-    context = detection_service.resolve_target(int(raw_book_id))
+    context = detection_service.resolve_target(int(raw_book_id), camera_id)
     if context["status"] == "error":
         return render_template("book_detail.html", error=context["message"], book=None), 404
 
@@ -46,6 +56,7 @@ def live_page():
         "detect_live.html",
         book=context["book"],
         camera=context["camera"],
+        cameras=context["cameras"],
         target_class=context["target_class"],
     )
 
@@ -56,8 +67,13 @@ def video_feed():
     if not raw_book_id.isdigit():
         return jsonify({"error": "book_id harus berupa angka"}), 400
 
+    raw_camera_id = request.args.get("camera_id", "").strip()
+    if raw_camera_id and not raw_camera_id.isdigit():
+        return jsonify({"error": "camera_id harus berupa angka"}), 400
+
+    camera_id = int(raw_camera_id) if raw_camera_id else None
     detection_service = _build_detection_service()
-    context = detection_service.resolve_target(int(raw_book_id))
+    context = detection_service.resolve_target(int(raw_book_id), camera_id)
     if context["status"] == "error":
         return jsonify(context), 404
 

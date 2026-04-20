@@ -1,0 +1,66 @@
+# ========================
+# Python
+# ========================
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.sqlite3
+
+# ========================
+# Virtual Environment
+# ========================
+.venv/
+venv/
+env/
+
+# ========================
+# Environment Variables
+# ========================
+.env
+
+# ========================
+# YOLO / Training Results
+# ========================
+runs/
+*.pt
+
+# IZINKAN model hasil training yang ingin disimpan di repo
+!weights/
+!weights/*.pt
+!runs/train/
+!runs/train/rak_detector/
+!runs/train/rak_detector/weights/
+!runs/train/rak_detector/weights/best.pt
+!runs/train/rak_detector/weights/last.pt
+
+# ========================
+# Dataset (biasanya besar)
+# ========================
+dataset/images/
+dataset/labels/
+
+# ========================
+# Logs & Temporary Files
+# ========================
+*.log
+tmp/
+temp/
+
+# ========================
+# OS Files
+# ========================
+.DS_Store
+Thumbs.db
+
+# ========================
+# VSCode
+# ========================
+.vscode/
+
+# ========================
+# Misc (gambar training tidak perlu)
+# ========================
+*.jpg
+*.png
+*.jpeg

@@ -16,9 +16,29 @@
             Kamera: <span class="font-semibold">{{ camera.nama_kamera }}</span>
         </p>
 
+        <form method="get" action="/detect/live" class="mt-4 flex flex-wrap items-end gap-3">
+            <input type="hidden" name="book_id" value="{{ book.id_buku }}">
+            <label class="text-sm">
+                <span class="block text-slate-300 mb-1">Pilih Kamera</span>
+                <select
+                    name="camera_id"
+                    class="rounded border border-slate-600 bg-slate-900 px-3 py-2 text-slate-100"
+                >
+                    {% for item in cameras %}
+                        <option value="{{ item.id_kamera }}" {% if item.id_kamera == camera.id_kamera %}selected{% endif %}>
+                            {{ item.nama_kamera }} (Priority {{ item.priority }})
+                        </option>
+                    {% endfor %}
+                </select>
+            </label>
+            <button type="submit" class="rounded bg-blue-600 px-4 py-2 text-white hover:bg-blue-500">
+                Ganti Kamera
+            </button>
+        </form>
+
         <section class="mt-5 rounded border border-slate-700 bg-black p-3">
             <img
-                src="/detect/video_feed?book_id={{ book.id_buku }}"
+                src="/detect/video_feed?book_id={{ book.id_buku }}&camera_id={{ camera.id_kamera }}"
                 alt="Live detection stream"
                 class="w-full rounded"
             >

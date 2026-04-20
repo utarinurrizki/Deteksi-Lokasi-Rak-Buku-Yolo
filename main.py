@@ -10,7 +10,7 @@ from infrastructure.database.mysql_client import DatabaseConfig, init_engine
 
 def create_app() -> Flask:
     load_dotenv()
-    app = Flask(__name__)
+    app = Flask(__name__, template_folder="app/templates", static_folder="app/static")
 
     app.config["SECRET_KEY"] = os.getenv("SECRET_KEY", "dev-secret")
     app.config["DB_HOST"] = os.getenv("DB_HOST", "127.0.0.1")

@@ -21,17 +21,34 @@ class DetectionService:
         self.detector = detector
         self.stream = stream
 
-    def resolve_target(self, book_id: int) -> dict:
+    def resolve_target(self, book_id: int, camera_id: int | None = None) -> dict:
         book = self.book_service.get_book(book_id)
         if not book:
             return {"status": "error", "message": "Buku tidak ditemukan"}
 
-        camera = self.camera_service.get_primary_camera_by_rack(book["id_rak"])
+        available_cameras = self.camera_service.list_active_cameras_by_rack(book["id_rak"])
+        if not available_cameras:
+            return {"status": "error", "message": "Kamera untuk rak tidak ditemukan"}
+
+        camera = None
+        if camera_id is not None:
+            camera = self.camera_service.get_active_camera_by_id_and_rack(camera_id, book["id_rak"])
+            if not camera:
+                return {"status": "error", "message": "Kamera tidak valid untuk rak buku ini"}
+        else:
+            camera = available_cameras[0]
+
         if not camera:
             return {"status": "error", "message": "Kamera untuk rak tidak ditemukan"}
 
         target_name = f"rak_{book['id_rak']}"
-        return {"status": "ok", "book": book, "camera": camera, "target_class": target_name}
+        return {
+            "status": "ok",
+            "book": book,
+            "camera": camera,
+            "cameras": available_cameras,
+            "target_class": target_name,
+        }
 
     def annotate_frame(
         self, frame: Any, target_class: str, min_confidence: float = 0.5
@@ -64,8 +81,8 @@ class DetectionService:
 
         return frame, matched, len(detections)
 
-    def detect_by_book_id(self, book_id: int) -> dict:
-        context = self.resolve_target(book_id)
+    def detect_by_book_id(self, book_id: int, camera_id: int | None = None) -> dict:
+        context = self.resolve_target(book_id, camera_id)
         if context["status"] == "error":
             return context
 
