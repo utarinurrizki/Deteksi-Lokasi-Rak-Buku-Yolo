@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deteksi Live Kamera</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 min-h-screen text-slate-100">
+    <main class="max-w-6xl mx-auto p-6">
+        <a href="/books/{{ book.id_buku }}" class="text-blue-300 hover:underline">&larr; Kembali ke detail buku</a>
+        <h1 class="text-2xl font-bold mt-3">Live Deteksi Rak Buku</h1>
+        <p class="text-slate-300 mt-1">
+            Buku: <span class="font-semibold">{{ book.judul }}</span> |
+            Target class: <span class="font-semibold">{{ target_class }}</span> |
+            Kamera: <span class="font-semibold">{{ camera.nama_kamera }}</span>
+        </p>
+
+        <section class="mt-5 rounded border border-slate-700 bg-black p-3">
+            <img
+                src="/detect/video_feed?book_id={{ book.id_buku }}"
+                alt="Live detection stream"
+                class="w-full rounded"
+            >
+        </section>
+
+        <p class="text-sm text-slate-400 mt-4">
+            Kotak hijau menandakan rak target. Kotak merah menandakan objek non-target.
+        </p>
+    </main>
+</body>
+</html>
