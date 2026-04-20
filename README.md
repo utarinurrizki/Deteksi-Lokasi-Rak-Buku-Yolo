@@ -64,3 +64,6 @@ Setelah training selesai:
 - `GET /detect/live?book_id=<id>` -> halaman live stream deteksi
 - `GET /detect/target?book_id=<id>` -> deteksi single-frame (JSON)
 - `GET /health` -> health check
+
+
+Test pull github
